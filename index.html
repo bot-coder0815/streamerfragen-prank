@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kurze Frage</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4f1ea;
+      color: #1e1e1e;
+    }
+    .box {
+      width: min(560px, 90vw);
+      padding: 40px 28px;
+      background: #fff;
+      border: 1px solid #d8d2c8;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .kopf {
+      margin-bottom: 24px;
+    }
+    .titel {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #666;
+    }
+    .von {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: #b44;
+      transform: rotate(-8deg);
+    }
+    h1 {
+      margin: 0 0 28px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1px solid #1e1e1e;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1e1e1e;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="kopf">
+      <p class="titel">Streamer Fragen</p>
+      <span class="von">by DevCoder :)</span>
+    </div>
+    <h1 id="frage">Magst du deine Community?</h1>
+    <div class="buttons" id="buttons">
+      <button id="btn-ja">Ja</button>
+      <button id="btn-nein">Nein</button>
+    </div>
+  </div>
+
+  <script>
+    const frage = document.getElementById("frage");
+    const buttons = document.getElementById("buttons");
+    const btnJa = document.getElementById("btn-ja");
+    const btnNein = document.getElementById("btn-nein");
+
+    let schritt = 0;
+
+    function zeigen(text, jaText, neinText) {
+      frage.textContent = text;
+      btnJa.textContent = jaText;
+      btnNein.textContent = neinText;
+      buttons.hidden = false;
+    }
+
+    function rickroll() {
+      frage.textContent = "Hahaha";
+      buttons.hidden = true;
+      window.location.href = "https://www.youtube.com/watch?v=iik25wqIuFo&list=PLZiJGxassb86fJFn4xc0sh8n66-a09Pwd&index=5";
+    }
+
+    btnJa.addEventListener("click", () => {
+      if (schritt === 0) {
+        schritt = 1;
+        zeigen("Wirklich?", "Ja", "Nein");
+      } else if (schritt === 1) {
+        schritt = 2;
+        zeigen("Bist du bereit für einen Joke?", "Ja", "Nein");
+      } else if (schritt === 2) {
+        rickroll();
+      } else if (schritt === 3) {
+        schritt = 0;
+        zeigen("Magst du deine Community?", "Ja", "Nein");
+      }
+    });
+
+    btnNein.addEventListener("click", () => {
+      if (schritt === 2) {
+        schritt = 3;
+        zeigen("Dann halt nicht.", "Nochmal", "Nein");
+      } else {
+        schritt = 3;
+        zeigen("Schade.", "Nochmal", "Nein");
+      }
+    });
+  </script>
+</body>
+</html>
