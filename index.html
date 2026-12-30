@@ -45,6 +45,11 @@
       font-size: 2rem;
       line-height: 1.2;
     }
+    .hinweis {
+      margin: -14px 0 24px;
+      color: #555;
+      font-size: 1rem;
+    }
     .buttons {
       display: flex;
       gap: 12px;
@@ -72,7 +77,8 @@
       <p class="titel">Streamer Fragen</p>
       <span class="von">by DevCoder :)</span>
     </div>
-    <h1 id="frage">Magst du deine Community?</h1>
+    <h1 id="frage">Hast du kurz Zeit?</h1>
+    <p id="hinweis" class="hinweis" hidden></p>
     <div class="buttons" id="buttons">
       <button id="btn-ja">Ja</button>
       <button id="btn-nein">Nein</button>
@@ -81,21 +87,30 @@
 
   <script>
     const frage = document.getElementById("frage");
+    const hinweis = document.getElementById("hinweis");
     const buttons = document.getElementById("buttons");
     const btnJa = document.getElementById("btn-ja");
     const btnNein = document.getElementById("btn-nein");
 
     let schritt = 0;
 
-    function zeigen(text, jaText, neinText) {
+    function zeigen(text, jaText, neinText, note) {
       frage.textContent = text;
       btnJa.textContent = jaText;
       btnNein.textContent = neinText;
       buttons.hidden = false;
+      if (note) {
+        hinweis.textContent = note;
+        hinweis.hidden = false;
+      } else {
+        hinweis.textContent = "";
+        hinweis.hidden = true;
+      }
     }
 
     function rickroll() {
       frage.textContent = "Hahaha";
+      hinweis.hidden = true;
       buttons.hidden = true;
       window.location.href = "https://www.youtube.com/watch?v=iik25wqIuFo&list=PLZiJGxassb86fJFn4xc0sh8n66-a09Pwd&index=5";
     }
@@ -103,24 +118,27 @@
     btnJa.addEventListener("click", () => {
       if (schritt === 0) {
         schritt = 1;
-        zeigen("Wirklich?", "Ja", "Nein");
+        zeigen("Magst du deine Community?", "Ja", "Nein");
       } else if (schritt === 1) {
         schritt = 2;
-        zeigen("Bist du bereit für einen Joke?", "Ja", "Nein");
+        zeigen("Wirklich?", "Ja", "Nein");
       } else if (schritt === 2) {
-        rickroll();
+        schritt = 3;
+        zeigen("Bist du bereit für einen Joke?", "Ja", "Nein", "Aber sei nicht böse!");
       } else if (schritt === 3) {
+        rickroll();
+      } else if (schritt === 4) {
         schritt = 0;
-        zeigen("Magst du deine Community?", "Ja", "Nein");
+        zeigen("Hast du kurz Zeit?", "Ja", "Nein");
       }
     });
 
     btnNein.addEventListener("click", () => {
-      if (schritt === 2) {
-        schritt = 3;
+      if (schritt === 3) {
+        schritt = 4;
         zeigen("Dann halt nicht.", "Nochmal", "Nein");
       } else {
-        schritt = 3;
+        schritt = 4;
         zeigen("Schade.", "Nochmal", "Nein");
       }
     });
